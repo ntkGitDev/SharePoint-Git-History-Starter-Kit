@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "source": "git --all",
+  "repository": "test-fixture",
+  "generatedUTC": "2026-12-16T18:39:02+00:00",
+  "head": "36eac180f9862511b254539e521c23a89bd53c1d",
+  "refs": [
+    {
+      "name": "refs/heads/lite",
+      "commit": "cd052e1fd39cf96525d0d38c8f916f8009c3de20"
+    },
+    {
+      "name": "refs/heads/main",
+      "commit": "36eac180f9862511b254539e521c23a89bd53c1d"
+    },
+    {
+      "name": "refs/tags/v0.1-demo",
+      "commit": "cd052e1fd39cf96525d0d38c8f916f8009c3de20"
+    }
+  ],
+  "commits": [
+    {
+      "FullHash": "cd052e1fd39cf96525d0d38c8f916f8009c3de20",
+      "ParentHashes": "36eac180f9862511b254539e521c23a89bd53c1d",
+      "Subject": "Lite change",
+      "GitAuthorName": "Demo Contributor",
+      "GitAuthorEmail": "demo@example.invalid",
+      "GitCommitterName": "Demo Contributor",
+      "AuthorDateISO": "2026-01-03T09:00:00Z",
+      "CommitDateISO": "2026-01-03T09:01:00Z",
+      "Refs": "refs/heads/lite; refs/tags/v0.1-demo",
+      "SourceSnapshotUTC": "2026-12-16T18:39:02+00:00"
+    },
+    {
+      "FullHash": "36eac180f9862511b254539e521c23a89bd53c1d",
+      "ParentHashes": "",
+      "Subject": "Initial demo",
+      "GitAuthorName": "Demo Contributor",
+      "GitAuthorEmail": "demo@example.invalid",
+      "GitCommitterName": "Demo Contributor",
+      "AuthorDateISO": "2026-01-02T09:00:00Z",
+      "CommitDateISO": "2026-01-02T09:01:00Z",
+      "Refs": "refs/heads/main",
+      "SourceSnapshotUTC": "2026-12-16T18:39:02+00:00"
+    }
+  ]
+}

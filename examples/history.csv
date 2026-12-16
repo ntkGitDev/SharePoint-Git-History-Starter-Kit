@@ -1,0 +1,3 @@
+FullHash,ParentHashes,Subject,GitAuthorName,GitAuthorEmail,GitCommitterName,AuthorDateISO,CommitDateISO,Refs,SourceSnapshotUTC
+cd052e1fd39cf96525d0d38c8f916f8009c3de20,36eac180f9862511b254539e521c23a89bd53c1d,Lite change,Demo Contributor,demo@example.invalid,Demo Contributor,2026-01-03T09:00:00Z,2026-01-03T09:01:00Z,refs/heads/lite; refs/tags/v0.1-demo,2026-12-16T18:39:02+00:00
+36eac180f9862511b254539e521c23a89bd53c1d,,Initial demo,Demo Contributor,demo@example.invalid,Demo Contributor,2026-01-02T09:00:00Z,2026-01-02T09:01:00Z,refs/heads/main,2026-12-16T18:39:02+00:00
