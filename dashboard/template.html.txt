@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Repository Git Manager — demo snapshot</title>
+<style>body{font:15px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1rem;background:#f7f9fc;color:#172334}header,.card{background:white;border:1px solid #dbe1eb;border-radius:12px;padding:1rem 1.4rem;margin-bottom:1rem}h1{margin:0}small,.muted{color:#637083}.notice{border-left:5px solid #c47f00;background:#fff4da;padding:.7rem 1rem;margin:1rem 0}input,button,select{font:inherit;padding:.45rem;margin:.3rem 0;border:1px solid #8999ae;border-radius:6px}input{width:90%;max-width:500px}table{border-collapse:collapse;width:100%}td,th{padding:.65rem;border-bottom:1px solid #e4eaf1;text-align:left;word-break:break-all}code{font-size:.86em;color:#244f95}button{cursor:pointer;background:#edf3fd}tr.selected{background:#e6f3ff}#details{white-space:pre-wrap;overflow-wrap:anywhere}.narrow{max-width:230px}.nowrap{white-space:nowrap}</style></head><body>
+<header><h1>Repository Git Manager — Starter</h1><p>実データ接続のない、静的スナップショットのローカルデモ</p><div class="notice">Git履歴は自動更新なし。画面は書き込みをしません。正本を変更しません。</div><div id="meta"></div></header>
+<section class="card"><label for="search">コミット ID・件名・作成者で検索</label><br><input id="search" type="search" placeholder="検索"><button id="reset">クリア</button><p class="muted" id="count"></p><table><thead><tr><th>Commit / Refs</th><th>件名</th><th>親コミット</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section class="card"><h2>選択コミット</h2><div id="details">上の行を選択してください。</div><button id="copy" disabled>このコミットの ZIP 作成依頼文をコピー</button><p class="muted">生成するのは依頼文だけです。ZIP ファイルは生成しません。既存実運用ビューの4種類のボタンと機能互換ではありません。</p><textarea id="prompt" rows="7" style="width:96%" readonly></textarea></section>
+<script>
+const DATA=/*__REPOSITORY_DATA__*/null;
+const $=id=>document.getElementById(id);
+const text=(tag,value)=>{const x=document.createElement(tag);x.textContent=value??'';return x};
+let selected=null;
+function render(){
+ $('meta').textContent=`Repository: ${DATA.repository} | HEAD: ${DATA.head} | Snapshot UTC: ${DATA.generatedUTC} | Refs: ${DATA.refs.length}`;
+ const q=$('search').value.trim().toLowerCase(); const rows=DATA.commits.filter(c=>[c.FullHash,c.Subject,c.GitAuthorName,c.GitAuthorEmail].some(v=>String(v).toLowerCase().includes(q)));
+ $('count').textContent=`${rows.length}/${DATA.commits.length} commits`;$('rows').replaceChildren();
+ for(const c of rows){const tr=document.createElement('tr');if(c.FullHash===selected)tr.className='selected';
+  const hash=text('td','');const b=text('button',c.FullHash.slice(0,9));b.title=c.FullHash;b.onclick=()=>choose(c);hash.append(b,text('small','\n'+(c.Refs||'')));
+  tr.append(hash,text('td',c.Subject),text('td',c.ParentHashes||'(root)'));$('rows').append(tr)}
+}
+function choose(c){selected=c.FullHash;
+ $('details').textContent=`FullHash: ${c.FullHash}\nParents: ${c.ParentHashes||'(root)'}\nRefs: ${c.Refs||'なし'}\nAuthor: ${c.GitAuthorName} <${c.GitAuthorEmail}>\nCommitter: ${c.GitCommitterName}\nAuthor Date: ${c.AuthorDateISO}\nCommit Date: ${c.CommitDateISO}`;
+ $('prompt').value=`正本の Git リポジトリでコミット ${c.FullHash} が存在することを確認してください。作業ツリーの現在状態で代用しないでください。git archive に相当する方法でこのコミットの追跡ファイルだけの ZIP（.git なし）を生成し、含まれるファイル一覧と SHA256 を報告してください。実行できなければ未実行と報告してください。`;
+ $('copy').disabled=false;render();
+}
+$('search').addEventListener('input',render);$('reset').onclick=()=>{$('search').value='';render()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);alert('依頼文をコピーしました')}catch{ $('prompt').focus();$('prompt').select();alert('自動コピーできません。選択された依頼文をコピーしてください')}};
+render();
+</script></body></html>
