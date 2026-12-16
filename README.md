@@ -14,7 +14,7 @@ GitHub 等のホスティングを使わず、SharePoint のドキュメント�
 - `scripts/verify_history.py`：CSV を `.git` のコミット・親・作成者と照合
 - `scripts/build_dashboard.py` / `dashboard/template.html`：固定スナップショットのローカル HTML を生成（既存ビューの改変なし）
 - `examples/`：架空のデータで生成したデモ
-- `skill.zip`：再利用可能なエージェント Skill のパッケージ（別途 Skill 管理画面で読み込み）
+- `skill-package.zip`：再利用可能なエージェント Skill のパッケージ（別途 Skill 管理画面で読み込み）
 
 ## まず動かす（Git と Python 3 が使える環境）
 
