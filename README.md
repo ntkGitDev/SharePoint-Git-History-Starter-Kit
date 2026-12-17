@@ -1,34 +1,25 @@
-# SharePoint Git History Starter Kit
+# SharePoint と Copilot で始める変更履歴の管理
 
-GitHub 等のホスティングを使わず、SharePoint のドキュメントライブラリに `.git` を含む Git 正本を置き、Copilot Chat で Git 操作、SharePoint リストで履歴を検索、Copilot in SharePoint で既存の HTML ビューを更新する運用のための公開用テンプレートです。
+**手元のパソコンに Git や Python を入れず、ブラウザーから始めるためのキットです。** SharePoint は共有するファイルと記録の置き場、OneDrive は必要な場合の一時置き場、Copilot Chat は変更メモの下書きや確認の補助に使います。OneDrive をパソコンに同期する必要はありません。
 
-**これは GitHub や Git サーバーの代替ではありません。** SharePoint が Git の atomic push/clone/merge を提供するわけではなく、Copilot の各機能が必ず利用できるわけでもありません。Git を実行できる環境で正本の完全なコピーを検証し、戻すときも破壊的な上書きを避けてください。
+## 最初に試すこと
 
-## 何が入っているか
+1. SharePoint のテスト用サイトで、空のリスト「変更履歴の練習」を作ります。作成権限がなければ、管理者にテスト用リストを用意してもらいます。
+2. Copilot Chat に次の一文を貼ります。「架空の変更メモです。README にインストール手順を追記しました。変更内容と確認結果を1行ずつ整理してください。確認結果は未確認です。SharePoint への書き込みはしないでください。」
+3. 結果を読んで、リストに1件登録します。タイトルは「README の手順を追記」、確認結果は「未確認」です。リストを開き直し、保存した行が見えれば練習は完了です。実ファイルや正本には触れません。
 
-- `docs/OPERATIONS.md`：最初の導入、通常更新、復旧、監査、トラブル時の手順（画面操作とコピペ単位）
-- `docs/ARCHITECTURE.md`：データの権威と鮮度、制約、ロール分担、列の推奨構成
-- `docs/PUBLISHING.md`：GitHub 公開前の匿名化・ライセンス・秘匿情報チェック
-- `prompts/`：Copilot Chat と Copilot in SharePoint それぞれへの依頼文
-- `scripts/git_history_export.py`：Git 正本から履歴 CSV/JSON を読み取り専用で生成
-- `scripts/verify_history.py`：CSV を `.git` のコミット・親・作成者と照合
-- `scripts/build_dashboard.py` / `dashboard/template.html`：固定スナップショットのローカル HTML を生成（既存ビューの改変なし）
-- `examples/`：架空のデータで生成したデモ
-- `skill-package.zip`：再利用可能なエージェント Skill のパッケージ（別途 Skill 管理画面で読み込み）
+## どこまでできるか
 
-## まず動かす（Git と Python 3 が使える環境）
+| 目的 | 必要なもの | このキットでの扱い |
+|---|---|---|
+| ファイルの保管、変更メモの記録 | SharePoint の閲覧・編集権限。Copilot Chat は下書きに利用 | ブラウザーだけで始められます |
+| 本物の Git 履歴を読む、過去版を作る | `.git` を含む完全な作業コピーと、組織が許可した Git 実行環境 | クラウド側で実行できると確認した場合だけ進みます |
+| 分岐を図で表示する | 確認済みの履歴データと、表示先の設定・権限 | 任意です。リストだけで運用を始められます |
 
-```bash
-# 既存 Git リポジトリの完全なローカルコピーを用意する。ここでは例として /path/to/repo。
-python3 scripts/git_history_export.py --repo /path/to/repo --out-dir /path/to/export
-python3 scripts/verify_history.py --repo /path/to/repo --csv /path/to/export/history.csv
-python3 scripts/build_dashboard.py --data /path/to/export/history.json --out /path/to/export/dashboard.html
-```
+**パソコンで Git を使わないことと、どこでも Git を実行しないことは別です。** SharePoint と OneDrive はファイルを保管しますが、置くだけでは Git を実行しません。Copilot Chat にファイルが見えても、`.git` の中身を読んだり、Git を実行したりできるとは限りません。クラウド側に実行手段がなければ、変更メモの管理までで止めます。
 
-Git を利用できない利用者は、`prompts/COPILOT_CHAT.md` の依頼文を Copilot Chat に貼り、**実際の正本を読めたか**を結果として確認します。仮のコミット、日時、タグを入力しないでください。生成したデータはリストとビューに**自動同期されません**。
+- [ブラウザーでの運用手順](docs/OPERATIONS.md)：練習から実際の変更記録まで。
+- [Copilot に貼る依頼文](prompts/COPILOT_CHAT.md)：変更メモの整理と、任意の Git 読み取り確認。
+- [ブログ掲載用の説明](docs/BLOG.md)：この方法でできることと、できないこと。
 
-## 公開に関する方針
-
-公開物に実際の `.git`、顧客名、社内 URL、実メール、アクセストークン、環境固有の既存ビュー定義やスクリーンショットを入れません。`examples/` は架空のデータのみ。別テナントで動くこと、Copilot の権限や機能が揃うことは保証しません。
-
-ライセンス：MIT（`LICENSE`）。社内 Git リポジトリの権利は移転しません。
+旧版に同梱していた Python スクリプト、HTML テンプレート、スキルは、このブラウザー向けキットには含めていません。初回の練習にはどれも不要です。
